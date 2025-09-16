@@ -1,8 +1,11 @@
 import { useState } from "react";
-import { View, Image, Text, TextInput, StyleSheet, TouchableOpacity, Alert } from "react-native";
-import img1 from '../../assets/favicon.png'
+import { View, Text, TextInput, StyleSheet, TouchableOpacity, Alert } from "react-native";
+import { useNavigation } from "@react-navigation/native";
 
 export default function CadastrarTarefas() {
+
+    const navigation = useNavigation();
+
     const [titulo, setTitulo] = useState("")
     const [descricao, setDescricao] = useState("")
     const [responsavel, setResponsavel] = useState("")
@@ -53,6 +56,7 @@ export default function CadastrarTarefas() {
         setDescricao("");
         setResponsavel("");
         setDataInicio("");
+        navigation.navigate("Home")
     }
 
     return (
@@ -86,9 +90,7 @@ export default function CadastrarTarefas() {
                 <TouchableOpacity style={estilo.botao} onPress={cadastrarTarefa}>
                     <Text style={estilo.textoBotao}>Cadastrar</Text>
                 </TouchableOpacity>
-
-                
-            </View><Image source={img1}/>
+            </View>
         </View>
     )
 }
