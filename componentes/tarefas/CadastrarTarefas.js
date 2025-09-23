@@ -1,11 +1,9 @@
 import { useState } from "react";
-import { View, Text, TextInput, StyleSheet, TouchableOpacity, Alert } from "react-native";
-import { useNavigation } from "@react-navigation/native";
+import { View, Image, Text, TextInput, StyleSheet, TouchableOpacity, Alert } from "react-native";
+
+import imgTarefa from '../../assets/tarefas.png'
 
 export default function CadastrarTarefas() {
-
-    const navigation = useNavigation();
-
     const [titulo, setTitulo] = useState("")
     const [descricao, setDescricao] = useState("")
     const [responsavel, setResponsavel] = useState("")
@@ -56,11 +54,13 @@ export default function CadastrarTarefas() {
         setDescricao("");
         setResponsavel("");
         setDataInicio("");
-        navigation.navigate("Home")
     }
 
     return (
         <View style={estilo.container}>
+
+            <Image source={imgTarefa} style={estilo.imgTopo}/>
+            
             <Text style={estilo.titulo}>Gerenciador de Tarefas</Text>
             <View style={estilo.formulario}>
                 <TextInput
@@ -89,7 +89,7 @@ export default function CadastrarTarefas() {
                 />
                 <TouchableOpacity style={estilo.botao} onPress={cadastrarTarefa}>
                     <Text style={estilo.textoBotao}>Cadastrar</Text>
-                </TouchableOpacity>
+                </TouchableOpacity>               
             </View>
         </View>
     )
@@ -99,29 +99,34 @@ const estilo = StyleSheet.create({
         flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#95cfb7',
     },
     titulo: {
-        color: '#333', fontSize: 20, fontWeight: '800'
+        color: '#333', fontSize: 20, fontWeight: '800', marginBottom:40
     },
     formulario: {
         width: '95%',
-        height: 500,
+        height: 400,
         backgroundColor: '#fff7bd',
-        borderRadius: 2,
+        borderRadius: 8,
         alignItems: 'center',
         paddingTop: 20,
     },
     input: {
         height: 50, width: '90%', borderRadius: 5, backgroundColor: '#fff',
-        borderColor: '#000', borderWidth: 1, marginTop: 10,
+        borderColor: '#000', borderWidth: 1, marginTop: 20,
         padding: 5
     },
     botao: {
         height: 50, width: '90%', borderRadius: 5, backgroundColor: 'green',
-        borderColor: '#000', borderWidth: 1, marginTop: 10,
+        borderColor: '#000', borderWidth: 1, marginTop: 20,
         padding: 5, alignItems: 'center', justifyContent: 'center'
     },
     textoBotao: {
         color: '#fff',
         fontWeight: '800',
         fontSize: 25
+    },
+    imgTopo:{
+        width:200,
+        height: 200,
+        marginBottom:40
     }
 })
