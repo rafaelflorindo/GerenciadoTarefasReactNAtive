@@ -1,9 +1,11 @@
 import { useState } from "react";
-import { View, Image, Text, TextInput, StyleSheet, TouchableOpacity, Alert } from "react-native";
-
-import imgTarefa from '../../assets/tarefas.png'
+import { View, Text, TextInput, StyleSheet, TouchableOpacity, Alert } from "react-native";
+import { useNavigation } from "@react-navigation/native";
 
 export default function CadastrarTarefas() {
+
+    const navigation = useNavigation();
+
     const [titulo, setTitulo] = useState("")
     const [descricao, setDescricao] = useState("")
     const [responsavel, setResponsavel] = useState("")
@@ -54,79 +56,142 @@ export default function CadastrarTarefas() {
         setDescricao("");
         setResponsavel("");
         setDataInicio("");
+        navigation.navigate("Home")
     }
 
     return (
         <View style={estilo.container}>
-
-            <Image source={imgTarefa} style={estilo.imgTopo}/>
             
-            <Text style={estilo.titulo}>Gerenciador de Tarefas</Text>
             <View style={estilo.formulario}>
+                <Text style={estilo.titulo}>Cadastrar Tarefas</Text>
+                <Text style={estilo.labelInput}>Título da tarefa</Text>
                 <TextInput
                     value={titulo}
                     onChangeText={setTitulo}
                     style={estilo.input}
-                    placeholder="Informe o título da tarefa"
                 />
+                <Text style={estilo.labelInput}>Descrição</Text>
                 <TextInput
+                    editable
                     value={descricao}
                     onChangeText={setDescricao}
-                    style={estilo.input}
-                    placeholder="Descreva a tarefa"
+                    style={estilo.inputLongo}
+
+                    multiline={true}
+                    numberOfLines={4}
+                    maxLength={2000}
                 />
+                <Text style={estilo.labelInput}>Responsável</Text>
                 <TextInput
                     value={responsavel}
                     onChangeText={setResponsavel}
                     style={estilo.input}
-                    placeholder="Informe o nome do Responsável"
                 />
+                <Text style={estilo.labelInput}>Data Ínicio</Text>
                 <TextInput
                     value={dataInicio}
                     onChangeText={setDataInicio}
                     style={estilo.input}
-                    placeholder="Informe o título da tarefa"
+                    keyboardType="number-pad"
+                    placeholder="DD/MM/AAAA"                    
                 />
                 <TouchableOpacity style={estilo.botao} onPress={cadastrarTarefa}>
                     <Text style={estilo.textoBotao}>Cadastrar</Text>
-                </TouchableOpacity>               
+                </TouchableOpacity>
             </View>
         </View>
     )
 }
 const estilo = StyleSheet.create({
     container: {
-        flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#95cfb7',
+        flex: 1,
+        backgroundColor: '#f1f0f3', 
+        padding: 15,
     },
     titulo: {
-        color: '#333', fontSize: 20, fontWeight: '800', marginBottom:40
+        color: '#333',
+        fontSize: 24,
+        fontWeight: '800',
+        marginTop: 10,
+        marginBottom: 10,
     },
     formulario: {
-        width: '95%',
-        height: 400,
-        backgroundColor: '#fff7bd',
-        borderRadius: 8,
-        alignItems: 'center',
-        paddingTop: 20,
+        width: '100%',
+        alignItems: 'left',
+        borderRadius:15,
+        backgroundColor:'#fff',
+        paddingVertical: 20,
+        paddingHorizontal: 20,
     },
     input: {
-        height: 50, width: '90%', borderRadius: 5, backgroundColor: '#fff',
-        borderColor: '#000', borderWidth: 1, marginTop: 20,
-        padding: 5
+        height: 50,
+        width: '100%',
+        borderRadius: 8,
+        backgroundColor: '#f1f0f3',
+        borderColor: '#d5d3da',
+        borderWidth: 1,
+        marginTop:5,
+        padding: 15,
+        fontSize:16,
+
+        // sombra iOS
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.1,
+        shadowRadius: 3,
+
+        // sombra Android
+        elevation: 3,
+    },
+    inputLongo:{
+        width: '100%',
+        borderRadius: 8,
+        backgroundColor: '#f1f0f3',
+        borderColor: '#d5d3da',
+        borderWidth: 1,
+        marginTop:5,
+        padding: 15,
+        fontSize:16,
+        textAlignVertical: 'top',
+        minHeight: 100,
+        // sombra iOS
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.1,
+        shadowRadius: 3,
+
+        // sombra Android
+        elevation: 3,
+    },
+    labelInput:{
+        marginTop: 15,
+        color: '#333',
+        fontWeight: '700',
+        fontSize: 16,
     },
     botao: {
-        height: 50, width: '90%', borderRadius: 5, backgroundColor: 'green',
-        borderColor: '#000', borderWidth: 1, marginTop: 20,
-        padding: 5, alignItems: 'center', justifyContent: 'center'
+        height: 55, 
+        width: '100%',
+        borderRadius: 8,
+        backgroundColor: 'green',
+        marginTop: 20,
+        justifyContent: 'center',
+        alignItems: 'center',
+    
+        // sombra iOS
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.1,
+        shadowRadius: 3,
+    
+        // sombra Android
+        elevation: 3,
+
+        marginBottom:20
     },
     textoBotao: {
         color: '#fff',
-        fontWeight: '800',
-        fontSize: 25
+        fontWeight: '600',
+        fontSize: 18,
     },
-    imgTopo:{
-        width:200,
-        height: 200,
-        marginBottom:40
-    }
-})
+});

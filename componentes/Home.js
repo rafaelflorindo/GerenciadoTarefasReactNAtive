@@ -1,101 +1,74 @@
-import { View, Image, Text, TouchableOpacity, StyleSheet } from "react-native";
+import { View, Image, Text, StyleSheet, TouchableOpacity } from "react-native";
+import img1 from '../assets/favicon.png'
+import { useNavigation } from "@react-navigation/native";
 
-import imgTarefa from '../assets/tarefas.png'
-import imgSobre from '../assets/tarefa-concluida.png'
-
-export default function Home(){
+export default function Home() {
     
-    return(
+    const navigation = useNavigation();
+    return (
         <View style={estilo.container}>
-            <Text style={estilo.titulo}>Lista de opções</Text>
+            <Image source={img1} />
+            <Text style={estilo.titulo}>Gerenciador de Tarefas</Text>
             <View style={estilo.menu}>
-                <TouchableOpacity style={estilo.botao}>
-                    <Image source={imgTarefa} style={estilo.btnImg}/>
-                    <Text style={estilo.textoBotao}>Profile</Text>
+                <TouchableOpacity style={estilo.botao} onPress={() => navigation.navigate("CadastrarTarefas")}>
+                    <Text style={estilo.textoBotao}>Cadastrar</Text>
+                    <Text style={estilo.textoDescricao}>Cadastrar tarefas</Text>
                 </TouchableOpacity>
-
-                <TouchableOpacity style={estilo.botao}>
-                    <Image source={imgSobre} style={estilo.btnImg}/>
-                    <Text style={estilo.textoBotao}>Profile</Text>
-                </TouchableOpacity>
-
-                <TouchableOpacity style={estilo.botao}>
-                    <Image source={imgSobre} style={estilo.btnImg}/>
-                    <Text style={estilo.textoBotao}>Profile</Text>
-                </TouchableOpacity>
-
-                <TouchableOpacity style={estilo.botao}>
-                    <Image source={imgSobre} style={estilo.btnImg}/>
-                    <Text style={estilo.textoBotao}>Profile</Text>
-                </TouchableOpacity>
-
-                <TouchableOpacity style={estilo.botao}>
-                    <Image source={imgSobre} style={estilo.btnImg}/>
-                    <Text style={estilo.textoBotao}>Profile</Text>
-                </TouchableOpacity>
-
-                <TouchableOpacity style={estilo.botao}>
-                    <Image source={imgSobre} style={estilo.btnImg}/>
-                    <Text style={estilo.textoBotao}>Profile</Text>
-                </TouchableOpacity>
-
-                <TouchableOpacity style={estilo.botao}>
-                    <Image source={imgSobre} style={estilo.btnImg}/>
-                    <Text style={estilo.textoBotao}>Profile</Text>
-                </TouchableOpacity>
-
-                <TouchableOpacity style={estilo.botao}>
-                    <Image source={imgSobre} style={estilo.btnImg}/>
-                    <Text style={estilo.textoBotao}>Profile</Text>
+                <TouchableOpacity style={estilo.botao} onPress={() => navigation.navigate("ListarTarefas")}>
+                    <Text style={estilo.textoBotao}>Listar</Text>
+                    <Text style={estilo.textoDescricao}>Relação de tarefas cadastradas</Text>
                 </TouchableOpacity>
             </View>
         </View>
     )
 }
-
 const estilo = StyleSheet.create({
     container: {
-        flex: 1, 
-        justifyContent: 'center', 
-        alignItems: 'center', 
-        backgroundColor: '#f0f0f0',
+        flex: 1,
+        backgroundColor: '#f1f0f3', // fundo branco como no print
+        padding: 15,
     },
-    titulo:{
-        fontWeight:'bold',
-        fontSize:20,
-        marginTop:10,
-        textTransform:'uppercase'
+    titulo: {
+        color: '#333',
+        fontSize: 24,
+        fontWeight: '800',
+        marginBottom: 20,
     },
-    menu:{
-        width:'95%',
-        justifyContent: 'center', 
+    menu: {
+        width: '100%',
         alignItems: 'center',
-        flexDirection:'row', //alinhar elementos na mesma linha
-        flexWrap:"wrap", //permite quebrar linha caso não caiba na linha
-        justifyContent:"space-evenly",
-  
-        borderRadius:20,
     },
-    botao:{
-        alignItems:'center',
-        justifyContent:'center',
-        marginTop:30,
-        padding:15,
-        borderRadius:15,
-        shadowColor: 'black',
+    botao: {
+        height: 80,
+        width: '100%',
+        borderRadius: 12,
+        backgroundColor: '#fff', // botões brancos
+        borderColor: '#e3e2e7',
+        borderWidth: 1,
+        marginTop: 15,
+        padding: 15,
+        flexDirection: 'column',
+        alignItems: 'left',
+        // sombra iOS
+        shadowColor: '#000',
         shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.3,
-        shadowRadius: 4,
-        // Android shadow properties (for API 28 and above)
-        elevation: 5, // Required for shadow on Android 
+        shadowOpacity: 0.1,
+        shadowRadius: 3,
+
+        // sombra Android
+        elevation: 3,
     },
-    textoBotao:{
-        fontWeight:'bold',
-        marginTop:10,
-        textTransform:'uppercase'
+    textoBotao: {
+        color: '#333',
+        fontWeight: '600',
+        fontSize: 18,
+        marginLeft: 10,
     },
-    btnImg:{
-        width:100,
-        height:100
-    }
-})
+    textoDescricao: {
+        color: '#c7c4ce',
+        fontWeight: '500',
+        fontSize: 18,
+        marginLeft: 10, 
+        marginBottom: 10,
+    },
+});
